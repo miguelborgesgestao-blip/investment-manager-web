@@ -133,7 +133,7 @@
   <div id="categoryWrap"><label>Categoria<select id="category"></select></label></div>
   <div class="formrow"><label>Valor<input id="amount" type="number" min="0.01" step="0.01" placeholder="0,00" required inputmode="decimal"></label><label>Moeda<select id="currency"><option>USD</option><option>BRL</option></select></label></div>
   <div id="durationWrap"><label>Duração em dias <span class="muted">(opcional para contas)</span><input id="duration" type="number" min="1" max="3650" placeholder="Preenchida pela categoria quando houver padrão" inputmode="numeric"></label></div>
-  <label>Data<input id="entryDate" type="date" required></label>
+  <div class="formrow"><label>Data<input id="entryDate" type="date" required></label><label>Horário<input id="entryTime" type="time"></label></div>
   <label>Observações<textarea id="notes" rows="2" placeholder="Opcional"></textarea></label>
   <div class="modalactions"><button type="button" class="btn secondary" onclick="closeModal()">Cancelar</button><button class="btn primary" id="saveEntry" type="submit">Salvar lançamento</button></div>
  </form>
