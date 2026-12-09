@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Investment Manager"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Investment Manager</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="shell" id="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brandmark"><img src="./icons/icon-192.png" alt="Símbolo de dólar dourado"></div><div><b>Investment</b><small>MANAGER</small></div></div>
+    <nav>
+      <button class="nav active" data-view="overview">▦ <span>Visão geral</span></button>
+      <button class="nav" data-view="expenses">↗ <span>Despesas</span></button>
+      <button class="nav" data-view="receipts">↙ <span>Recebimentos</span></button>
+      <button class="nav" data-view="resources">◷ <span>Recursos</span></button>
+      <button class="nav" data-view="settings">⚙ <span>Configurações</span></button>
+    </nav>
+    <div class="sidebottom"><span class="dot"></span> Dados salvos com segurança na nuvem</div>
+  </aside>
+  <main>
+    <header><div><div class="eyebrow">CONTROLE FINANCEIRO</div><h1 id="pageTitle">Visão geral</h1></div>
+      <div class="header-right"><span class="rate" id="fxRate">USD/BRL —</span><button class="iconbtn" id="refreshFx" title="Atualizar dólar">↻</button></div>
+    </header>
+    <section id="overview" class="view">
+      <div class="welcome"><div><h2>Seu dinheiro, sob controle.</h2><p>Acompanhe recebimentos, despesas e resultado da operação.</p></div>
+        <div class="actions"><button class="btn secondary" onclick="openModal('expense')">＋ Despesa</button><button class="btn primary" onclick="openModal('receipt')">＋ Recebimento</button></div>
+      </div>
+      <div class="cards">
+        <article class="metric"><span>Total gasto</span><strong id="spent">R$ 0,00</strong><small>Despesas acumuladas</small></article>
+        <article class="metric"><span>Total recebido</span><strong id="received">R$ 0,00</strong><small>Dinheiro efetivamente recebido</small></article>
+        <article class="metric"><span>Resultado líquido</span><strong id="result">R$ 0,00</strong><small>Recebido menos despesas</small></article>
+        <article class="metric"><span>Recuperação</span><strong id="recovery">0%</strong><small id="remaining">Valor para recuperar: R$ 0,00</small></article>
+      </div>
+      <div class="grid2">
+        <article class="panel"><div class="panelhead"><div><h3>Movimentação financeira</h3><p>Despesas e recebimentos dos últimos 30 dias, em reais</p></div><span class="pill">30 DIAS</span></div>
+          <div class="chartlegend"><span><i class="legendexpense"></i>Despesas</span><span><i class="legendreceipt"></i>Recebimentos</span></div><canvas id="trendChart" height="190" aria-label="Gráfico de despesas e recebimentos dos últimos 30 dias"></canvas>
+          <div class="barlabel"><span>Recuperação das despesas</span><b id="barPct">0%</b></div><div class="progress"><i id="recoveryBar"></i></div>
+        </article>
+        <article class="panel"><div class="panelhead"><div><h3>Acesso rápido</h3><p>Registre sua movimentação em poucos cliques</p></div></div>
+          <button class="quick" onclick="openModal('expense')"><span class="qicon">＋</span><span><b>Adicionar despesa</b><small>VPS, contas, proxies ou outros</small></span><span class="arrow">›</span></button>
+          <button class="quick" onclick="openModal('receipt')"><span class="qicon blue">↙</span><span><b>Registrar recebimento</b><small>Informe quanto entrou na operação</small></span><span class="arrow">›</span></button>
+        </article>
+      </div>
+      <article class="panel tablepanel"><div class="panelhead"><div><h3>Últimos lançamentos</h3><p>Movimentações mais recentes</p></div><button class="textbtn" onclick="showView('expenses')">Ver despesas →</button></div><div id="recentList" class="empty">Nenhum lançamento ainda.</div></article>
+    </section>
+    <section id="expenses" class="view hidden">
+      <div class="sectiontop"><div><h2>Despesas</h2><p>Compras e custos da operação.</p></div><button class="btn primary" onclick="openModal('expense')">＋ Adicionar despesa</button></div>
+      <article class="panel"><div id="expenseList" class="empty">Carregando...</div></article>
+    </section>
+    <section id="receipts" class="view hidden">
+      <div class="sectiontop"><div><h2>Recebimentos</h2><p>Registre somente valores que efetivamente recebeu.</p></div><button class="btn primary" onclick="openModal('receipt')">＋ Registrar recebimento</button></div>
+      <article class="panel"><div id="receiptList" class="empty">Carregando...</div></article>
+    </section>
+    <section id="resources" class="view hidden">
+      <div class="sectiontop"><div><h2>Controle de recursos</h2><p>Acompanhe duração, ciclos e vencimentos.</p></div></div>
+      <article class="panel"><div id="resourceList" class="empty">Carregando...</div></article>
+    </section>
+    <section id="settings" class="view hidden">
+      <div class="sectiontop"><div><h2>Configurações e proteção</h2><p>Câmbio, categorias, cópias de segurança e acesso.</p></div><button class="btn secondary" id="logoutBtn">Sair da conta</button></div>
+      <div class="grid2">
+        <article class="panel"><div class="panelhead"><div><h3>Cotação do dólar</h3><p>A cotação salva em cada lançamento não muda retroativamente.</p></div></div>
+          <form id="fxForm"><label>R$ por US$<input id="manualFx" type="number" min="0.0001" max="999999" step="0.0001" required></label><button class="btn primary">Salvar cotação manual</button></form>
+        </article>
+        <article class="panel"><div class="panelhead"><div><h3>Backup e restauração</h3><p>O arquivo contém todos os dados financeiros e credenciais locais.</p></div></div>
+          <div class="actions"><button class="btn primary" id="backupBtn">Baixar backup</button><label class="btn secondary filebtn">Restaurar backup<input id="restoreFile" type="file" accept=".sqlite3,.db,.json,application/octet-stream,application/json" hidden></label></div>
+          <p class="securitynote">Antes de restaurar, o sistema cria uma cópia de segurança do banco atual.</p>
+        </article>
+      </div>
+      <article class="panel"><div class="panelhead"><div><h3>Categorias de despesas</h3><p>Defina um prazo padrão ou deixe a duração para informar depois.</p></div></div>
+        <div id="categoryList"></div>
+        <form id="categoryForm" class="categoryform"><input id="catId" type="hidden"><label>Nome<input id="catName" maxlength="50" required></label><label>Tipo de duração<select id="catMode"><option value="fixed">Padrão fixo</option><option value="optional">Informada depois</option></select></label><label id="catDaysWrap">Dias padrão<input id="catDays" type="number" min="1" max="3650" value="7"></label><button class="btn primary" id="catSave">Adicionar categoria</button><button class="btn secondary hidden" id="catCancel" type="button">Cancelar edição</button></form>
+      </article>
+      <article class="panel"><h3>Acesso remoto seguro</h3><p class="securitynote">O servidor aceita conexões somente do próprio computador. Para acessar pelo celular, use Tailscale nos dois aparelhos e Tailscale Serve com HTTPS. Não abra portas no roteador nem altere o servidor para 0.0.0.0.</p></article>
+    </section>
+    <footer>Investment Manager <span>•</span> Versão inicial local</footer>
+  </main>
+</div>
+
+<div class="modalback hidden" id="modal">
+ <div class="modal"><div class="modalhead"><div><div class="eyebrow" id="modalKicker">NOVO LANÇAMENTO</div><h2 id="modalTitle">Adicionar despesa</h2></div><button class="close" onclick="closeModal()">×</button></div>
+ <form id="entryForm">
+  <input type="hidden" id="entryType">
+  <label>Descrição<input id="description" placeholder="Ex.: VPS principal, lote de contas..." maxlength="120" required></label>
+  <div id="categoryWrap"><label>Categoria<select id="category"></select></label></div>
+  <div class="formrow"><label>Valor<input id="amount" type="number" min="0.01" step="0.01" placeholder="0,00" required></label><label>Moeda<select id="currency"><option>USD</option><option>BRL</option></select></label></div>
+  <div id="durationWrap"><label>Duração em dias <span class="muted">(opcional para contas)</span><input id="duration" type="number" min="1" max="3650" placeholder="Preenchida pela categoria quando houver padrão"></label></div>
+  <label>Data<input id="entryDate" type="date" required></label>
+  <label>Observações<textarea id="notes" rows="2" placeholder="Opcional"></textarea></label>
+  <div class="modalactions"><button type="button" class="btn secondary" onclick="closeModal()">Cancelar</button><button class="btn primary" id="saveEntry" type="submit">Salvar lançamento</button></div>
+ </form>
+ </div>
+</div>
+<div class="modalback hidden" id="cycleModal"><div class="modal"><div class="modalhead"><div><div class="eyebrow">CONTROLE DE RECURSOS</div><h2>Encerrar ciclo</h2></div><button class="close" id="closeCycle">×</button></div><form id="cycleForm"><label>Duração real em dias<input id="cycleDays" type="number" min="1" max="3650" required></label><label>Data de encerramento<input id="cycleEndDate" type="date" required></label><div class="modalactions"><button class="btn secondary" id="cancelCycle" type="button">Cancelar</button><button class="btn primary" type="submit">Encerrar ciclo</button></div></form></div></div>
+<div class="authgate hidden" id="authGate"><form class="authcard" id="authForm"><div class="brandmark"><img src="./icons/icon-192.png" alt="Símbolo de dólar dourado"></div><div class="eyebrow">ACESSO PRIVADO</div><h1 id="authTitle">Investment Manager</h1><p id="authMessage">Entre para ver seus dados financeiros.</p><label>Usuário<input id="authUser" required minlength="3" maxlength="50" autocomplete="username"></label><label>Senha<input id="authPassword" required minlength="12" maxlength="128" type="password" autocomplete="current-password"><small>Use ao menos 12 caracteres.</small></label><button class="btn primary" id="authSubmit">Entrar</button><div id="authError" class="autherror"></div></form></div>
+<div class="toast hidden" id="toast"></div>
+<script src="./app.js"></script>
+</body></html>
