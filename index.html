@@ -73,7 +73,7 @@
       <div class="cards">
         <article class="metric tilt m-red"><div class="mtop"><span>Total gasto</span><i class="badge"><svg class="ico"><use href="#i-out"/></svg></i></div><strong id="spent">R$ 0,00</strong><small>Soma de todas as despesas</small></article>
         <article class="metric tilt m-green"><div class="mtop"><span>Total recebido</span><i class="badge"><svg class="ico"><use href="#i-in"/></svg></i></div><strong id="received">R$ 0,00</strong><small>Valores que já entraram</small></article>
-        <article class="metric tilt m-gold"><div class="mtop"><span>Resultado líquido</span><i class="badge"><svg class="ico"><use href="#i-trend"/></svg></i></div><strong id="result">R$ 0,00</strong><small>Recebido menos o que foi gasto</small></article>
+        <article class="metric tilt m-gold"><div class="mtop"><span>Lucro / prejuízo</span><i class="badge"><svg class="ico"><use href="#i-trend"/></svg></i></div><strong id="result">R$ 0,00</strong><small id="resultNote">Só dos gastos que já têm resultado</small></article>
         <article class="metric tilt m-blue"><div class="mtop"><span>Recuperação</span><i class="badge"><svg class="ico"><use href="#i-target"/></svg></i></div><strong id="recovery">0%</strong><small id="remaining">Falta recuperar: R$ 0,00</small></article>
       </div>
 
@@ -88,6 +88,7 @@
           <button class="quick" onclick="goView('resources')"><span class="qicon blue"><svg class="ico"><use href="#i-clock"/></svg></span><span><b>Ver vencimentos</b><small>Acompanhe a duração de cada recurso</small></span><svg class="ico arrow"><use href="#i-chev"/></svg></button>
         </article>
       </div>
+      <article class="panel"><div class="panelhead"><div><h3>Resultado por dia de gasto</h3><p>Cada lucro fica na conta do gasto que o gerou. O que ainda aguarda retorno não entra no prejuízo.</p></div></div><div id="dayList" class="empty">Nenhum gasto cadastrado.</div></article>
       <article class="panel tablepanel"><div class="panelhead"><div><h3>Últimos lançamentos</h3><p>As movimentações mais recentes</p></div><button class="textbtn" onclick="goView('expenses')">Ver todas →</button></div><div id="recentList" class="empty">Nenhum lançamento ainda.</div></article>
     </section>
 
@@ -121,7 +122,7 @@
       <article class="panel"><div class="panelhead"><div><h3>Use no iPhone e no computador</h3><p>O mesmo painel, com os mesmos dados, em qualquer aparelho.</p></div><svg class="ico bigico"><use href="#i-phone"/></svg></div>
         <p class="securitynote">No iPhone, abra este endereço no Safari, toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>. O painel abre como um aplicativo. Cada aparelho fica conectado por 30 dias; use <b>Sair</b> num aparelho que não é seu.</p></article>
     </section>
-    <footer>Investment Manager <span>•</span> Dados protegidos na nuvem <span>•</span> v1.1</footer>
+    <footer>Investment Manager <span>•</span> Dados protegidos na nuvem <span>•</span> v1.2</footer>
   </main>
 </div>
 
@@ -129,6 +130,7 @@
  <div class="modal"><div class="modalhead"><div><div class="eyebrow" id="modalKicker">NOVO LANÇAMENTO</div><h2 id="modalTitle">Adicionar despesa</h2></div><button class="close" onclick="closeModal()" aria-label="Fechar">×</button></div>
  <form id="entryForm">
   <input type="hidden" id="entryType">
+  <div id="linkWrap" class="hidden"><label>Esse dinheiro veio de qual gasto?<select id="expenseLink"></select><small class="hint">Informe o valor que entrou. O app desconta o gasto e mostra o lucro.</small></label></div>
   <label>Descrição<input id="description" placeholder="Ex.: VPS principal, lote de contas..." maxlength="120" required></label>
   <div id="categoryWrap"><label>Categoria<select id="category"></select></label></div>
   <div class="formrow"><label>Valor<input id="amount" type="number" min="0.01" step="0.01" placeholder="0,00" required inputmode="decimal"></label><label>Moeda<select id="currency"><option>USD</option><option>BRL</option></select></label></div>
@@ -147,6 +149,7 @@
   <label>Senha<input id="authPassword" required minlength="12" maxlength="128" type="password" autocomplete="current-password"><small>Use ao menos 12 caracteres.</small></label>
   <button class="btn primary" id="authSubmit">Entrar</button><div id="authError" class="autherror"></div></form></div>
 <div class="toast hidden" id="toast"></div>
+<script src="./lucro.js"></script>
 <script src="./app.js"></script>
 <script type="module" src="./coin3d.js"></script>
 </body></html>
