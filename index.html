@@ -70,15 +70,17 @@
         </div>
       </div>
 
+      <article class="panel opbar"><label>Operação<select id="opSelect"></select></label><div class="opinfo" id="opInfo"></div><div class="actions"><button class="btn secondary" onclick="openOpModal()"><svg class="ico"><use href="#i-plus"/></svg>Nova operação</button><span id="opActions" class="actions"></span></div></article>
+
       <div class="cards">
-        <article class="metric tilt m-red"><div class="mtop"><span>Total gasto</span><i class="badge"><svg class="ico"><use href="#i-out"/></svg></i></div><strong id="spent">R$ 0,00</strong><small>Soma de todas as despesas</small></article>
-        <article class="metric tilt m-green"><div class="mtop"><span>Total recebido</span><i class="badge"><svg class="ico"><use href="#i-in"/></svg></i></div><strong id="received">R$ 0,00</strong><small>Valores que já entraram</small></article>
-        <article class="metric tilt m-gold"><div class="mtop"><span>Lucro / prejuízo</span><i class="badge"><svg class="ico"><use href="#i-trend"/></svg></i></div><strong id="result">R$ 0,00</strong><small id="resultNote">Só dos gastos que já têm resultado</small></article>
+        <article class="metric tilt m-red"><div class="mtop"><span>Gasto na operação</span><i class="badge"><svg class="ico"><use href="#i-out"/></svg></i></div><strong id="spent">R$ 0,00</strong><small id="spentNote">Soma dos gastos desta operação</small></article>
+        <article class="metric tilt m-green"><div class="mtop"><span>Voltou</span><i class="badge"><svg class="ico"><use href="#i-in"/></svg></i></div><strong id="received">R$ 0,00</strong><small>Dinheiro que já voltou nesta operação</small></article>
+        <article class="metric tilt m-gold"><div class="mtop"><span id="resultLabel">Lucro / prejuízo</span><i class="badge"><svg class="ico"><use href="#i-trend"/></svg></i></div><strong id="result">R$ 0,00</strong><small id="resultNote">Só dos gastos que já têm resultado</small></article>
         <article class="metric tilt m-blue"><div class="mtop"><span>Recuperação</span><i class="badge"><svg class="ico"><use href="#i-target"/></svg></i></div><strong id="recovery">0%</strong><small id="remaining">Falta recuperar: R$ 0,00</small></article>
       </div>
 
       <div class="grid2">
-        <article class="panel"><div class="panelhead"><div><h3>Movimentação financeira</h3><p>Despesas e recebimentos dos últimos 30 dias, em reais</p></div><span class="pill">30 DIAS</span></div>
+        <article class="panel"><div class="panelhead"><div><h3>Movimentação financeira</h3><p>Despesas e recebimentos desta operação nos últimos 30 dias, em reais</p></div><span class="pill">30 DIAS</span></div>
           <div class="chartlegend"><span><i class="legendexpense"></i>Despesas</span><span><i class="legendreceipt"></i>Recebimentos</span></div><canvas id="trendChart" height="200" aria-label="Gráfico de despesas e recebimentos dos últimos 30 dias"></canvas>
           <div class="barlabel"><span>Quanto do investimento já voltou</span><b id="barPct">0%</b></div><div class="progress"><i id="recoveryBar"></i></div>
         </article>
@@ -88,13 +90,13 @@
           <button class="quick" onclick="goView('resources')"><span class="qicon blue"><svg class="ico"><use href="#i-clock"/></svg></span><span><b>Ver vencimentos</b><small>Acompanhe a duração de cada recurso</small></span><svg class="ico arrow"><use href="#i-chev"/></svg></button>
         </article>
       </div>
-      <article class="panel"><div class="panelhead"><div><h3>Resultado por dia de gasto</h3><p>Cada lucro fica na conta do gasto que o gerou. O que ainda aguarda retorno não entra no prejuízo.</p></div></div><div id="dayList" class="empty">Nenhum gasto cadastrado.</div></article>
+      <article class="panel"><div class="panelhead"><div><h3>Resumo das operações</h3><p>Cada operação tem o seu resultado. O que ainda aguarda retorno não entra no prejuízo.</p></div><button class="textbtn" onclick="openOpModal()">+ Nova operação</button></div><div id="opsList" class="empty">Nenhuma operação ainda.</div></article>
       <article class="panel tablepanel"><div class="panelhead"><div><h3>Últimos lançamentos</h3><p>As movimentações mais recentes</p></div><button class="textbtn" onclick="goView('expenses')">Ver todas →</button></div><div id="recentList" class="empty">Nenhum lançamento ainda.</div></article>
     </section>
 
     <section id="expenses" class="view hidden">
-      <div class="sectiontop"><div><h2>Despesas</h2><p>Compras e custos da operação, em dólar ou real.</p></div><button class="btn primary" onclick="openModal('expense')"><svg class="ico"><use href="#i-plus"/></svg>Adicionar</button></div>
-      <article class="panel"><div id="expenseList" class="empty">Carregando...</div></article>
+      <div class="sectiontop"><div><h2>Operações e despesas</h2><p>Cada operação reúne os seus gastos. Lance o lucro de cada gasto e veja o resumo da operação.</p></div><div class="actions"><button class="btn secondary" onclick="openOpModal()">Nova operação</button><button class="btn primary" onclick="openModal('expense')"><svg class="ico"><use href="#i-plus"/></svg>Despesa</button></div></div>
+      <div id="expenseList"><div class="panel empty">Carregando...</div></div>
     </section>
     <section id="receipts" class="view hidden">
       <div class="sectiontop"><div><h2>Recebimentos</h2><p>Registre somente valores que já entraram de fato.</p></div><button class="btn primary" onclick="openModal('receipt')"><svg class="ico"><use href="#i-plus"/></svg>Registrar</button></div>
@@ -122,7 +124,7 @@
       <article class="panel"><div class="panelhead"><div><h3>Use no iPhone e no computador</h3><p>O mesmo painel, com os mesmos dados, em qualquer aparelho.</p></div><svg class="ico bigico"><use href="#i-phone"/></svg></div>
         <p class="securitynote">No iPhone, abra este endereço no Safari, toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>. O painel abre como um aplicativo. Cada aparelho fica conectado por 30 dias; use <b>Sair</b> num aparelho que não é seu.</p></article>
     </section>
-    <footer>Investment Manager <span>•</span> Dados protegidos na nuvem <span>•</span> v1.2</footer>
+    <footer>Investment Manager <span>•</span> Dados protegidos na nuvem <span>•</span> v1.3</footer>
   </main>
 </div>
 
@@ -132,6 +134,7 @@
   <input type="hidden" id="entryType">
   <div id="linkWrap" class="hidden"><label>Esse dinheiro veio de qual gasto?<select id="expenseLink"></select><small class="hint">Informe o valor que entrou. O app desconta o gasto e mostra o lucro.</small></label></div>
   <label>Descrição<input id="description" placeholder="Ex.: VPS principal, lote de contas..." maxlength="120" required></label>
+  <div id="opWrap"><label>Operação<select id="expenseOp"></select></label></div>
   <div id="categoryWrap"><label>Categoria<select id="category"></select></label></div>
   <div class="formrow"><label>Valor<input id="amount" type="number" min="0.01" step="0.01" placeholder="0,00" required inputmode="decimal"></label><label>Moeda<select id="currency"><option>USD</option><option>BRL</option></select></label></div>
   <div id="durationWrap"><label>Duração em dias <span class="muted">(opcional para contas)</span><input id="duration" type="number" min="1" max="3650" placeholder="Preenchida pela categoria quando houver padrão" inputmode="numeric"></label></div>
@@ -141,6 +144,7 @@
  </form>
  </div>
 </div>
+<div class="modalback hidden" id="opModal"><div class="modal"><div class="modalhead"><div><div class="eyebrow" id="opKicker">NOVA OPERAÇÃO</div><h2 id="opTitle">Criar operação</h2></div><button class="close" id="closeOp" aria-label="Fechar">×</button></div><form id="opForm"><label>Nome<input id="opName" maxlength="60" required placeholder="Ex.: Operação 3"></label><label>Início<input id="opStart" type="date" required></label><div class="modalactions"><button class="btn secondary" id="cancelOp" type="button">Cancelar</button><button class="btn primary" id="saveOp" type="submit">Criar operação</button></div></form></div></div>
 <div class="modalback hidden" id="cycleModal"><div class="modal"><div class="modalhead"><div><div class="eyebrow">CONTROLE DE RECURSOS</div><h2>Encerrar ciclo</h2></div><button class="close" id="closeCycle" aria-label="Fechar">×</button></div><form id="cycleForm"><label>Duração real em dias<input id="cycleDays" type="number" min="1" max="3650" required inputmode="numeric"></label><label>Data de encerramento<input id="cycleEndDate" type="date" required></label><div class="modalactions"><button class="btn secondary" id="cancelCycle" type="button">Cancelar</button><button class="btn primary" type="submit">Encerrar ciclo</button></div></form></div></div>
 <div class="authgate hidden" id="authGate"><form class="authcard" id="authForm">
   <div class="authstage" aria-hidden="true"><div class="halo"></div><div class="coin3d authcoin" data-coin3d data-zoom="1.1" data-speed="1"><img src="./icons/icon-512.png" alt=""><canvas></canvas></div><div class="pedestal"></div></div>
