@@ -75,7 +75,7 @@
       <div class="cards">
         <article class="metric tilt m-red"><div class="mtop"><span>Gasto na operação</span><i class="badge"><svg class="ico"><use href="#i-out"/></svg></i></div><strong id="spent">R$ 0,00</strong><small id="spentNote">Soma dos gastos desta operação</small></article>
         <article class="metric tilt m-green"><div class="mtop"><span>Voltou</span><i class="badge"><svg class="ico"><use href="#i-in"/></svg></i></div><strong id="received">R$ 0,00</strong><small>Dinheiro que já voltou nesta operação</small></article>
-        <article class="metric tilt m-gold"><div class="mtop"><span id="resultLabel">Lucro / prejuízo</span><i class="badge"><svg class="ico"><use href="#i-trend"/></svg></i></div><strong id="result">R$ 0,00</strong><small id="resultNote">Só dos gastos que já têm resultado</small></article>
+        <article class="metric tilt m-gold"><div class="mtop"><span id="resultLabel">Lucro / prejuízo</span><i class="badge"><svg class="ico"><use href="#i-trend"/></svg></i></div><strong id="result">R$ 0,00</strong><small id="resultNote">Tudo que voltou menos tudo que foi gasto</small></article>
         <article class="metric tilt m-blue"><div class="mtop"><span>Recuperação</span><i class="badge"><svg class="ico"><use href="#i-target"/></svg></i></div><strong id="recovery">0%</strong><small id="remaining">Falta recuperar: R$ 0,00</small></article>
       </div>
 
@@ -90,7 +90,7 @@
           <button class="quick" onclick="goView('resources')"><span class="qicon blue"><svg class="ico"><use href="#i-clock"/></svg></span><span><b>Ver vencimentos</b><small>Acompanhe a duração de cada recurso</small></span><svg class="ico arrow"><use href="#i-chev"/></svg></button>
         </article>
       </div>
-      <article class="panel"><div class="panelhead"><div><h3>Resumo das operações</h3><p>Cada operação tem o seu resultado. O que ainda aguarda retorno não entra no prejuízo.</p></div><button class="textbtn" onclick="openOpModal()">+ Nova operação</button></div><div id="opsList" class="empty">Nenhuma operação ainda.</div></article>
+      <article class="panel"><div class="panelhead"><div><h3>Resumo das operações</h3><p>Cada operação tem o seu resultado: tudo que voltou menos tudo que você gastou nela.</p></div><button class="textbtn" onclick="openOpModal()">+ Nova operação</button></div><div id="opsList" class="empty">Nenhuma operação ainda.</div></article>
       <article class="panel tablepanel"><div class="panelhead"><div><h3>Últimos lançamentos</h3><p>As movimentações mais recentes</p></div><button class="textbtn" onclick="goView('expenses')">Ver todas →</button></div><div id="recentList" class="empty">Nenhum lançamento ainda.</div></article>
     </section>
 
@@ -132,7 +132,7 @@
  <div class="modal"><div class="modalhead"><div><div class="eyebrow" id="modalKicker">NOVO LANÇAMENTO</div><h2 id="modalTitle">Adicionar despesa</h2></div><button class="close" onclick="closeModal()" aria-label="Fechar">×</button></div>
  <form id="entryForm">
   <input type="hidden" id="entryType">
-  <div id="linkWrap" class="hidden"><label>Esse dinheiro veio de qual gasto?<select id="expenseLink"></select><small class="hint">Informe o valor que entrou. O app desconta o gasto e mostra o lucro.</small></label></div>
+  <div id="linkWrap" class="hidden"><label>Esse dinheiro veio de qual gasto?<select id="expenseLink"></select><small class="hint">Informe o valor que entrou. O app desconta o gasto e mostra o lucro.</small></label><div id="jointWrap" class="hidden"><span class="jointtitle">Esse lucro também cobre outros gastos? <small>(opcional — marque os que renderam juntos)</small></span><div id="jointList" class="jointlist"></div></div></div>
   <label>Descrição<input id="description" placeholder="Ex.: VPS principal, lote de contas..." maxlength="120" required></label>
   <div id="opWrap"><label>Operação<select id="expenseOp"></select></label></div>
   <div id="categoryWrap"><label>Categoria<select id="category"></select></label></div>
@@ -144,7 +144,7 @@
  </form>
  </div>
 </div>
-<div class="modalback hidden" id="opModal"><div class="modal"><div class="modalhead"><div><div class="eyebrow" id="opKicker">NOVA OPERAÇÃO</div><h2 id="opTitle">Criar operação</h2></div><button class="close" id="closeOp" aria-label="Fechar">×</button></div><form id="opForm"><label>Nome<input id="opName" maxlength="60" required placeholder="Ex.: Operação 3"></label><label>Início<input id="opStart" type="date" required></label><div class="modalactions"><button class="btn secondary" id="cancelOp" type="button">Cancelar</button><button class="btn primary" id="saveOp" type="submit">Criar operação</button></div></form></div></div>
+<div class="modalback hidden" id="opModal"><div class="modal"><div class="modalhead"><div><div class="eyebrow" id="opKicker">NOVA OPERAÇÃO</div><h2 id="opTitle">Criar operação</h2></div><button class="close" id="closeOp" aria-label="Fechar">×</button></div><form id="opForm"><label>Nome<input id="opName" maxlength="60" required placeholder="Ex.: Operação 3"></label><label>Início<input id="opStart" type="date" required></label><label id="opEndWrap" class="hidden">Encerrada em<input id="opEnd" type="date"></label><div class="modalactions"><button class="btn secondary" id="cancelOp" type="button">Cancelar</button><button class="btn primary" id="saveOp" type="submit">Criar operação</button></div></form></div></div>
 <div class="modalback hidden" id="cycleModal"><div class="modal"><div class="modalhead"><div><div class="eyebrow">CONTROLE DE RECURSOS</div><h2>Encerrar ciclo</h2></div><button class="close" id="closeCycle" aria-label="Fechar">×</button></div><form id="cycleForm"><label>Duração real em dias<input id="cycleDays" type="number" min="1" max="3650" required inputmode="numeric"></label><label>Data de encerramento<input id="cycleEndDate" type="date" required></label><div class="modalactions"><button class="btn secondary" id="cancelCycle" type="button">Cancelar</button><button class="btn primary" type="submit">Encerrar ciclo</button></div></form></div></div>
 <div class="authgate hidden" id="authGate"><form class="authcard" id="authForm">
   <div class="authstage" aria-hidden="true"><div class="halo"></div><div class="coin3d authcoin" data-coin3d data-zoom="1.1" data-speed="1"><img src="./icons/icon-512.png" alt=""><canvas></canvas></div><div class="pedestal"></div></div>

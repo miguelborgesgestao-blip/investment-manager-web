@@ -332,3 +332,13 @@ footer span{padding:0 6px;color:var(--gold2)}
   .opsummary{grid-template-columns:1fr 1fr;gap:14px 12px}
   .opgroup .rowactions{justify-content:flex-start}
 }
+.jointtitle{display:block;margin:12px 0 6px;font-weight:600;font-size:.9rem}.jointtitle small{font-weight:400;color:var(--muted)}
+.jointlist{display:grid;gap:6px;max-height:190px;overflow:auto;padding:2px;margin-bottom:12px}
+.jointlist label{display:flex;align-items:center;gap:10px;margin:0;padding:10px 12px;border:1px solid var(--line,rgba(255,255,255,.1));border-radius:12px;background:rgba(255,255,255,.03);font-weight:500;cursor:pointer}
+.jointlist input[type=checkbox]{-webkit-appearance:checkbox;appearance:auto;width:20px;height:20px;min-width:20px;padding:0;margin:0;flex:none;accent-color:#e8b84a;background:none;border:0;box-shadow:none}
+.status.blue{background:rgba(106,169,255,.15);color:var(--blue)}
+.opsummary b.blue{color:var(--blue)}
+.opgroup.tone-blue{box-shadow:inset 4px 0 0 var(--blue),var(--shadow)}
+.opgroup.tone-red{box-shadow:inset 4px 0 0 var(--red),var(--shadow)}
+.opgroup.tone-blue .opsummary{border-color:rgba(106,169,255,.4);background:rgba(106,169,255,.07)}
+.opgroup.tone-red .opsummary{border-color:rgba(255,111,134,.45);background:rgba(255,111,134,.08)}
