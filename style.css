@@ -342,3 +342,9 @@ footer span{padding:0 6px;color:var(--gold2)}
 .opgroup.tone-red{box-shadow:inset 4px 0 0 var(--red),var(--shadow)}
 .opgroup.tone-blue .opsummary{border-color:rgba(106,169,255,.4);background:rgba(106,169,255,.07)}
 .opgroup.tone-red .opsummary{border-color:rgba(255,111,134,.45);background:rgba(255,111,134,.08)}
+.subhead{margin:18px 0 6px;font:600 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:720px){
+  .costs5 td:nth-child(1){grid-area:2/1}.costs5 td:nth-child(2){grid-area:1/1}.costs5 td:nth-child(3){grid-area:1/2;text-align:right}.costs5 td:nth-child(4){grid-area:2/2;text-align:right}.costs5 td:nth-child(5){grid-area:3/1/4/3}
+  .costs4 td:nth-child(1){grid-area:2/1}.costs4 td:nth-child(2){grid-area:1/1}.costs4 td:nth-child(3){grid-area:1/2;text-align:right}.costs4 td:nth-child(4){grid-area:3/1/4/3}
+}
+

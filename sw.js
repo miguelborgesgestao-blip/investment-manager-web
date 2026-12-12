@@ -1,4 +1,4 @@
-const CACHE_NAME = 'investment-manager-shell-v09';
+const CACHE_NAME = 'investment-manager-shell-v10';
 const SHELL = ['./','./index.html','./style.css','./app.js','./lucro.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png','./icons/favicon-32.png','./coin3d.js','./vendor/three.module.min.js','./vendor/three.core.min.js','./vendor/RoomEnvironment.js','./vendor/FontLoader.js','./vendor/TextGeometry.js','./vendor/dollar.json','./fonts/inter-latin-wght-normal.woff2','./fonts/sora-latin-wght-normal.woff2'].map(path => new URL(path, self.location.href).pathname);
 self.addEventListener('install', event => { event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL.map(path => new Request(path, { cache: 'reload' }))))); self.skipWaiting(); });
 self.addEventListener('activate', event => { event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))))); self.clients.claim(); });

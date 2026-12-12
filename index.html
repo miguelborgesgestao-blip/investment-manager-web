@@ -95,11 +95,11 @@
     </section>
 
     <section id="expenses" class="view hidden">
-      <div class="sectiontop"><div><h2>Operações e despesas</h2><p>Cada operação reúne os seus gastos. Lance o lucro de cada gasto e veja o resumo da operação.</p></div><div class="actions"><button class="btn secondary" onclick="openOpModal()">Nova operação</button><button class="btn primary" onclick="openModal('expense')"><svg class="ico"><use href="#i-plus"/></svg>Despesa</button></div></div>
+      <div class="sectiontop"><div><h2>Operações e despesas</h2><p>Cada operação reúne os seus gastos (VPS, contas, proxy, celular...). O lucro entra na operação inteira e o painel mostra quanto falta para ela se pagar.</p></div><div class="actions"><button class="btn secondary" onclick="openOpModal()">Nova operação</button><button class="btn primary" onclick="openModal('expense')"><svg class="ico"><use href="#i-plus"/></svg>Despesa</button></div></div>
       <div id="expenseList"><div class="panel empty">Carregando...</div></div>
     </section>
     <section id="receipts" class="view hidden">
-      <div class="sectiontop"><div><h2>Recebimentos</h2><p>Registre somente valores que já entraram de fato.</p></div><button class="btn primary" onclick="openModal('receipt')"><svg class="ico"><use href="#i-plus"/></svg>Registrar</button></div>
+      <div class="sectiontop"><div><h2>Recebimentos</h2><p>Lucro que já entrou de fato, ligado à operação que o gerou.</p></div><button class="btn primary" onclick="openModal('receipt')"><svg class="ico"><use href="#i-plus"/></svg>Registrar</button></div>
       <article class="panel"><div id="receiptList" class="empty">Carregando...</div></article>
     </section>
     <section id="resources" class="view hidden">
@@ -132,9 +132,9 @@
  <div class="modal"><div class="modalhead"><div><div class="eyebrow" id="modalKicker">NOVO LANÇAMENTO</div><h2 id="modalTitle">Adicionar despesa</h2></div><button class="close" onclick="closeModal()" aria-label="Fechar">×</button></div>
  <form id="entryForm">
   <input type="hidden" id="entryType">
-  <div id="linkWrap" class="hidden"><label>Esse dinheiro veio de qual gasto?<select id="expenseLink"></select><small class="hint">Informe o valor que entrou. O app desconta o gasto e mostra o lucro.</small></label><div id="jointWrap" class="hidden"><span class="jointtitle">Esse lucro também cobre outros gastos? <small>(opcional — marque os que renderam juntos)</small></span><div id="jointList" class="jointlist"></div></div></div>
+  
   <label>Descrição<input id="description" placeholder="Ex.: VPS principal, lote de contas..." maxlength="120" required></label>
-  <div id="opWrap"><label>Operação<select id="expenseOp"></select></label></div>
+  <div id="opWrap"><label><span id="opLabel">Operação</span><select id="expenseOp"></select></label></div>
   <div id="categoryWrap"><label>Categoria<select id="category"></select></label></div>
   <div class="formrow"><label>Valor<input id="amount" type="number" min="0.01" step="0.01" placeholder="0,00" required inputmode="decimal"></label><label>Moeda<select id="currency"><option>USD</option><option>BRL</option></select></label></div>
   <div id="durationWrap"><label>Duração em dias <span class="muted">(opcional para contas)</span><input id="duration" type="number" min="1" max="3650" placeholder="Preenchida pela categoria quando houver padrão" inputmode="numeric"></label></div>
